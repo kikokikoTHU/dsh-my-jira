@@ -103,6 +103,7 @@ window.__ModuleLoader__.load({
         'analyze.draft': '已新建会话并填入分析提示词，回车即可开始。',
         'analyze.copied': '提示词已复制。',
         'analyze.failed': '无法发起分析，请稍后重试。',
+        'openInJira': '在 Jira 中打开',
         'detail.comments': '评论（{count}）',
         'detail.commentsTitle': '评论',
         'detail.commentsEmpty': '还没有评论。',
@@ -200,6 +201,7 @@ window.__ModuleLoader__.load({
         'analyze.draft': 'Opened a new session with the analysis prompt; press Enter to start.',
         'analyze.copied': 'Prompt copied.',
         'analyze.failed': 'Could not start the analysis. Try again.',
+        'openInJira': 'Open in Jira',
         'detail.comments': 'Comments ({count})',
         'detail.commentsTitle': 'Comments',
         'detail.commentsEmpty': 'No comments yet.',
@@ -1420,6 +1422,14 @@ window.__ModuleLoader__.load({
                   h('div', { className: 'jira-detail-title' }, issue.summary === '' ? translate('list.untitled') : issue.summary),
                 ),
                 h('div', { className: 'jira-detail-actions' },
+                  connection?.siteUrl
+                    ? h('a', {
+                      className: 'jira-button jira-button-small jira-link-button',
+                      href: `${connection.siteUrl}/browse/${issue.key}`,
+                      target: '_blank', rel: 'noreferrer noopener',
+                      title: translate('openInJira'),
+                    }, translate('openInJira'))
+                    : null,
                   h('button', {
                     type: 'button', className: 'jira-button jira-button-small jira-button-primary',
                     'aria-expanded': analyzeOpen,
@@ -1647,6 +1657,7 @@ window.__ModuleLoader__.load({
       '.jira-ms-option{display:flex;align-items:center;gap:6px;font-size:12px;line-height:18px;cursor:pointer;white-space:nowrap}',
       '.jira-ms-actions{display:flex;justify-content:space-between;gap:6px;padding-top:4px;border-top:0.5px solid var(--dsw-alias-border-l1)}',
       '.jira-button-small{height:24px;padding:0 8px;font-size:12px}',
+      '.jira-link-button{display:inline-flex;align-items:center;text-decoration:none}',
       '.jira-button-quiet{border-color:transparent;color:var(--dsw-alias-label-secondary)}',
       '.jira-filter-actions{display:flex;align-items:center;gap:6px;margin-top:2px}',
       '.jira-list{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}',
