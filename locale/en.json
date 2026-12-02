@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Jira panel",
+    "description": "A Jira panel in the session's right sidebar. Open it from the right sidebar's add (guide) control and choose Jira: filter issues by project, issue type, status, priority, assignee and a contains-text search (assigned to you by default), newest first; switch to the advanced mode to paste your own JQL, an existing filter id, or a filter link. Each row shows the status, priority and update time; click a row for its description and comments, then post a comment or apply one of the transitions your account may use. The first time you open it, enter the Jira site (for example jira.example.com) and a personal access token; the token is stored in the DSH credential store, never shown again, and sent only to that site. All Jira calls run on the host through the Jira Server REST API v2; writes are limited to adding a comment and applying a transition. A transition may be refused by Jira when its workflow requires fields this panel does not fill, and Jira's message is shown. Turning the plugin off removes the panel, its tab type and the host route; it does not change your Jira data.",
+    "detail": "docs/DETAIL.md"
+  }
+}
