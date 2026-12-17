@@ -45,7 +45,7 @@ dsh plugin --profile desktop add dsh-my-jira
 ## 首次连接
 
 1. 打开会话右侧栏，点「添加 / 指南」→ **Jira**；
-2. 填写 **Jira 地址**（例如 `https://jira.example.com`，也可以只写主机名）与 **个人访问令牌（PAT）**，点「保存并连接」；
+2. 填写 **Jira 地址**（例如 `https://jira.example.com`，也可以只写主机名）与 **个人访问令牌（PAT）**，点「保存并连接」；内网站点若走明文 HTTP，请带 `http://` 前缀填写（如 `http://jira.corp.local:8080`），不带协议的地址仍默认按 HTTPS 解析；
 3. 连接成功后即可用上面的过滤器查询；齿轮按钮可以轮换 PAT。
 
 ## 默认过滤器
@@ -62,6 +62,7 @@ dsh plugin --profile desktop add dsh-my-jira
 ## 凭据与安全
 
 - PAT 保存在 DSH 凭据存储的 `dsh-my-jira/connection` 记录里，不会回传到浏览器，也不会出现在日志或错误文本中；
+- 明文 HTTP 站点需要显式填写 `http://` 前缀，此时 PAT 会以明文在网络上传输，仅建议用于可信的内网环境；能使用 HTTPS 时优先 HTTPS；
 - 宿主路由是共享 `/api` 通道上的精确 Fetch 路由（`/api/dsh-my-jira/rpc`），只接受本机所有者请求，并沿用 DSH 的 Host/Origin 校验；
 - 不会创建、编辑、删除、分配 issue；只发评论与流转。
 
