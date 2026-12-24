@@ -1,6 +1,6 @@
 {
   "name": "dsh-my-jira",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "A Jira panel in the session right sidebar: a JQL issue list with project, issue type, status, priority, assignee and text filters, issue details and comments, and direct comment or status transition, read on the host through the Jira Server REST API v2.",
   "type": "module",
   "license": "MIT",
@@ -37,7 +37,7 @@
     "icon.svg"
   ],
   "engines": {
-    "dsh": "^0.2.3-alpha.2 || ^0.3.0-0"
+    "dsh": ">0.2.0"
   },
   "dsh": {
     "bundle": {

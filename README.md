@@ -44,7 +44,7 @@ dsh plugin --profile desktop add dsh-my-jira
 
 ## 兼容性
 
-- 要求 DSH `^0.2.3-alpha.2` 或 `^0.3.0-0`（即 0.2.3-alpha.2 起的 0.2.x，以及 0.3.0 起的 0.3.x；已在 0.3.0-rc.4 上验证）。
+- `engines.dsh` 为 `>0.2.0`：接受任何高于 0.2.0 的 DSH 版本（含预发布版本，如 `0.3.0-rc.5`、`0.4.0-alpha.1`）；已在 `0.4.0-alpha.1` 上验证。
 - 面板依赖 DSH 的右侧栏标签、会话标题栏插槽、`sessions` / `uiWorkspace` 客户端服务、`connection.fetch` 路由、`tools` 与 `skills` 注册；升级 DSH 前请确认这些接口仍然存在。
 
 ## 首次连接
